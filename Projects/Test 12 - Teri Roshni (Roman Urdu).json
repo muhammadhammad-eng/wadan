@@ -1,0 +1,13 @@
+{
+  "title": "Teri Roshni (Roman Urdu)",
+  "singer": "Wadan",
+  "lang": "ur",
+  "style": "Hindustani ghazal",
+  "bpm": "74",
+  "seconds": 30,
+  "seed": 7427,
+  "notes": "",
+  "lyrics": "[Verse]\nKhamosh raahon mein tera nishaan\nDhoonde tujhe mera dil bezubaan\n\n[Chorus]\nTeri roshni mein bikhar jaaun main\nTeri bandagi mein sanwar jaaun main",
+  "test_focus": "Baseline song typed in Roman Urdu · compare with the original",
+  "prompt": "Hindi film song, soulful Indian male playback singer, native Hindi Urdu diction, clear lead vocals, gentle acoustic guitar and tabla, romantic ghazal, 74 bpm"
+}

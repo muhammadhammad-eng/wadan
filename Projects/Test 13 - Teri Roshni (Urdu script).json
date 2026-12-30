@@ -1,0 +1,13 @@
+{
+  "title": "Teri Roshni (Urdu script)",
+  "singer": "Wadan",
+  "lang": "ur",
+  "style": "Hindustani ghazal",
+  "bpm": "74",
+  "seconds": 30,
+  "seed": 7427,
+  "notes": "",
+  "lyrics": "[Verse]\nخاموش راہوں میں تیرا نشان\nڈھونڈے تجھے میرا دل بے زبان\n\n[Chorus]\nتیری روشنی میں بکھر جاؤں میں\nتیری بندگی میں سنور جاؤں میں",
+  "test_focus": "Baseline song typed in Urdu script · compare with the original",
+  "prompt": "Hindi film song, soulful Indian male playback singer, native Hindi Urdu diction, clear lead vocals, gentle acoustic guitar and tabla, romantic ghazal, 74 bpm"
+}

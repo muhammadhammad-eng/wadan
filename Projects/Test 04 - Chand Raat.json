@@ -1,0 +1,13 @@
+{
+  "title": "Chand Raat",
+  "singer": "Wadan",
+  "lang": "ur",
+  "style": "Hindustani ghazal",
+  "bpm": "72",
+  "seconds": 40,
+  "seed": 7427,
+  "notes": "",
+  "lyrics": "[Verse]\nچاند رات ہے، تیرا خیال ہے\nدل میں بس تیرا ہی سوال ہے\n\n[Chorus]\nخواب میں آ کے مجھ سے ملو\nغم کی رات میں رنگ بھرو",
+  "test_focus": "Urdu script → Devanagari · ख़, ग़ sounds",
+  "prompt": "Hindi film song, soulful Indian male playback singer, native Hindi Urdu diction, clear lead vocals, gentle acoustic guitar and tabla, romantic ghazal, 72 bpm"
+}

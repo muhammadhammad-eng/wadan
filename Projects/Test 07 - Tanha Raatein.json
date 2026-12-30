@@ -1,0 +1,13 @@
+{
+  "title": "Tanha Raatein",
+  "singer": "Wadan",
+  "lang": "hi",
+  "style": "Acoustic romance",
+  "bpm": "66",
+  "seconds": 40,
+  "seed": 7427,
+  "notes": "",
+  "lyrics": "[Verse]\nतन्हा रातें, ख़ामोश सितारे\nढूँढ रहे हैं तुझको सारे\n\n[Chorus]\nलौट आ अब तो, दिल ये पुकारे\nतेरे बिना हम किसके सहारे",
+  "test_focus": "Devanagari · sad, slow, soft voice",
+  "prompt": "Hindi film song, soulful Indian male playback singer, native Hindi Urdu diction, clear lead vocals, acoustic romantic ballad, nylon guitar, soft piano and cello, 66 bpm"
+}

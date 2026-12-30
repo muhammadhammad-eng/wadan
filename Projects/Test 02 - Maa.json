@@ -1,0 +1,13 @@
+{
+  "title": "Maa",
+  "singer": "Wadan",
+  "lang": "hi",
+  "style": "Hindustani ghazal",
+  "bpm": "70",
+  "seconds": 40,
+  "seed": 7427,
+  "notes": "",
+  "lyrics": "[Verse]\nमाँ तेरी लोरी में सारा जहाँ\nतेरे आँचल में मेरा आसमाँ\n\n[Chorus]\nतू है तो हर दिन है रोशन\nतेरी दुआ से मेरा जीवन",
+  "test_focus": "Devanagari · slow emotional ghazal",
+  "prompt": "Hindi film song, soulful Indian male playback singer, native Hindi Urdu diction, clear lead vocals, gentle acoustic guitar and tabla, romantic ghazal, 70 bpm"
+}

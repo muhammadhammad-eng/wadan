@@ -1,0 +1,13 @@
+{
+  "title": "Baarish Ki Shaam",
+  "singer": "Wadan",
+  "lang": "hi",
+  "style": "Acoustic romance",
+  "bpm": "84",
+  "seconds": 40,
+  "seed": 7427,
+  "notes": "",
+  "lyrics": "[Verse]\nबारिश की शाम है, भीगी सी हवा\nतेरी यादों का फिर से आया क़ाफ़िला\n\n[Chorus]\nबूँदों में तेरा नाम लिखूँ मैं\nहर धड़कन में तुझको सुनूँ मैं",
+  "test_focus": "Devanagari · gentle romantic · nuqta words (क़ाफ़िला)",
+  "prompt": "Hindi film song, soulful Indian male playback singer, native Hindi Urdu diction, clear lead vocals, acoustic romantic ballad, nylon guitar, soft piano and cello, 84 bpm"
+}

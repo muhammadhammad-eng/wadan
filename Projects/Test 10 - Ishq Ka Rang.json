@@ -1,0 +1,13 @@
+{
+  "title": "Ishq Ka Rang",
+  "singer": "Wadan",
+  "lang": "hi",
+  "style": "Romantic Sufi pop",
+  "bpm": "96",
+  "seconds": 35,
+  "seed": 7427,
+  "notes": "",
+  "lyrics": "[Verse]\nइश्क़ का रंग चढ़ा है ऐसा\nदिल ये मेरा अब रहा न वैसा\n\n[Chorus]\nरंग दे मुझको, रंग दे मौला\nतेरी चाहत में ये मन डोला",
+  "test_focus": "Devanagari · Sufi pop chorus",
+  "prompt": "Hindi film song, soulful Indian male playback singer, native Hindi Urdu diction, clear lead vocals, romantic Sufi pop, bansuri, guitar, tabla and soft strings, 96 bpm"
+}

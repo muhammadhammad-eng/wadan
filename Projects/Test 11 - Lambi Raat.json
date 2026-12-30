@@ -1,0 +1,13 @@
+{
+  "title": "Lambi Raat",
+  "singer": "Wadan",
+  "lang": "ur",
+  "style": "Hindustani ghazal",
+  "bpm": "74",
+  "seconds": 60,
+  "seed": 7427,
+  "notes": "",
+  "lyrics": "[Verse]\nRaat bhar jaagta rehta hoon main teri yaadon ke saath, har lamha tujhe yaad karta hoon\nSubah ki pehli kiran mein bhi tera chehra dekhta hoon, aur khud se baatein karta hoon\n\n[Chorus]\nTu jo mile to sab mil jaaye, tu na mile to kuch bhi nahin",
+  "test_focus": "Roman Urdu → Devanagari · very long lines (breathing test)",
+  "prompt": "Hindi film song, soulful Indian male playback singer, native Hindi Urdu diction, clear lead vocals, gentle acoustic guitar and tabla, romantic ghazal, 74 bpm"
+}

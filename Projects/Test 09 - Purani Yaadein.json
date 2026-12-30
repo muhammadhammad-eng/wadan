@@ -1,0 +1,13 @@
+{
+  "title": "Purani Yaadein",
+  "singer": "Wadan",
+  "lang": "ur",
+  "style": "Acoustic romance",
+  "bpm": "76",
+  "seconds": 40,
+  "seed": 7427,
+  "notes": "",
+  "lyrics": "[Verse]\nپرانی یادیں، پرانے خط\nہر لفظ میں تیرا ہی ذکر\n\n[Chorus]\nکبھی تو لوٹ کے آ جانا\nمیرے دل کو بہلا جانا",
+  "test_focus": "Urdu script → Devanagari · ज़, फ़ sounds",
+  "prompt": "Hindi film song, soulful Indian male playback singer, native Hindi Urdu diction, clear lead vocals, acoustic romantic ballad, nylon guitar, soft piano and cello, 76 bpm"
+}

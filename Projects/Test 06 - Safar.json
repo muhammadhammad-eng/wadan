@@ -1,0 +1,13 @@
+{
+  "title": "Safar",
+  "singer": "Wadan",
+  "lang": "ur",
+  "style": "Cinematic pop",
+  "bpm": "104",
+  "seconds": 35,
+  "seed": 7427,
+  "notes": "",
+  "lyrics": "[Verse]\nChal pade hum naye safar par\nKhwab hain aankhon mein, manzil nazar par\n\n[Chorus]\nAb na rukenge, ab na thakenge\nSaath tere hum aasman chhoo lenge",
+  "test_focus": "Roman Urdu → Devanagari · upbeat, faster words",
+  "prompt": "Hindi film song, soulful Indian male playback singer, native Hindi Urdu diction, clear lead vocals, cinematic Bollywood pop, piano, strings and live drums, 104 bpm"
+}

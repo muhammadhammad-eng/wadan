@@ -3,3 +3,11 @@ Songs/*
 !Songs/Teri Roshni - Instrumental.mp3
 Projects/*
 !Projects/Wadan-Hindustani.json
+!Projects/Test [0-9][0-9] - *.json
+!Projects/Library [0-9][0-9] - *.json
+# Your star ratings
+ratings.json
+
+# Local run state and scratch (holds the private Wadan Live key)
+Colab/sing-state.json
+Colab/cells56.json

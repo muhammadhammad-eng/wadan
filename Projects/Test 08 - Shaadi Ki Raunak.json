@@ -1,0 +1,13 @@
+{
+  "title": "Shaadi Ki Raunak",
+  "singer": "Wadan",
+  "lang": "ur",
+  "style": "Cinematic pop",
+  "bpm": "116",
+  "seconds": 35,
+  "seed": 7427,
+  "notes": "",
+  "lyrics": "[Verse]\nMehndi ki khushboo, dholak ki thaap\nNaache saare yaar, naache maa baap\n\n[Chorus]\nAaj hai shaadi, aaj hai raunak\nDil mein khushi ki chamak damak",
+  "test_focus": "Roman Urdu → Devanagari · fast, celebratory",
+  "prompt": "Hindi film song, soulful Indian male playback singer, native Hindi Urdu diction, clear lead vocals, cinematic Bollywood pop, piano, strings and live drums, 116 bpm"
+}

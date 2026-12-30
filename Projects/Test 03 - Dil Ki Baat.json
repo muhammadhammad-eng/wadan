@@ -1,0 +1,13 @@
+{
+  "title": "Dil Ki Baat",
+  "singer": "Wadan",
+  "lang": "ur",
+  "style": "Romantic Sufi pop",
+  "bpm": "92",
+  "seconds": 35,
+  "seed": 7427,
+  "notes": "",
+  "lyrics": "[Verse]\nDil ki baat kahun kaise\nTu hi mera saath hai jaise\n\n[Chorus]\nTu hi meri dua, tu hi mera pyaar\nHar pal tera intezaar",
+  "test_focus": "Roman Urdu → Devanagari · mid-tempo pop",
+  "prompt": "Hindi film song, soulful Indian male playback singer, native Hindi Urdu diction, clear lead vocals, romantic Sufi pop, bansuri, guitar, tabla and soft strings, 92 bpm"
+}

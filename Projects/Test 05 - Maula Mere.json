@@ -1,0 +1,13 @@
+{
+  "title": "Maula Mere",
+  "singer": "Wadan",
+  "lang": "ur",
+  "style": "Sufi ballad",
+  "bpm": "80",
+  "seconds": 40,
+  "seed": 7427,
+  "notes": "",
+  "lyrics": "[Verse]\nمولا میرے، تیرا سجدہ کروں\nتیری راہوں میں ہر دن چلوں\n\n[Chorus]\nتو ہی میرا سکون، تو ہی میری دعا\nتیرے در پہ جھکا ہے یہ دل سدا",
+  "test_focus": "Urdu script → Devanagari · Sufi vocabulary",
+  "prompt": "Hindi film song, soulful Indian male playback singer, native Hindi Urdu diction, clear lead vocals, Sufi ballad, harmonium, tabla, sarangi and handclaps, 80 bpm"
+}
