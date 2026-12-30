@@ -1,0 +1,217 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Wadan · Local studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141518;color:#f6f1e7;font:15px/1.5 system-ui, sans-serif;--gold:#fac184;--edge:#39393c;--dim:#b6b5bb;color-scheme:dark}body>header,main,footer>div{max-width:1190px;margin:auto;padding:22px 4%}body>header,.row,nav,footer>div,.track{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between,body>header{justify-content:space-between}header{border-bottom:1px solid var(--edge)}strong{font-size:23px;letter-spacing:-1px}em{font-style:normal;color:var(--gold)}button,.btn,input,select,textarea{border-radius:10px;border:1px solid #47474a;background:#222326;color:inherit;font:inherit;padding:10px 15px;max-width:100%}button,.btn{font-size:14px;cursor:pointer;text-decoration:none;font-weight:550}button:hover,.btn:hover{border-color:var(--gold)}button:disabled{opacity:.5}nav button{background:none;border:0;color:var(--dim)}nav .active{background:#353333;color:#fff}.primary{background:var(--gold);color:#2a1a0e;border-color:transparent}.primary:hover{background:#ffd7a9}small,label,p{color:var(--dim)}small,label{font-size:13px}main{padding-bottom:190px}h1,h2{font:normal 46px/1.1 Georgia,serif;margin:12px 0}h2{font-size:29px}.hero{padding:30px;border-radius:24px;background:radial-gradient(ellipse at 90% 170%,#ba5838,transparent 58%),linear-gradient(105deg,#31282a,#39252b);position:relative;overflow:hidden;border:1px solid #664336}.hero p{color:#edd3c6;max-width:470px}.hero>*{position:relative}.hero svg{position:absolute;right:-40px;top:-22%;height:155%;width:47%;opacity:.8}.eyebrow{font:600 11px system-ui;letter-spacing:2px;color:var(--gold)}.block,article{padding:21px;background:#1d1e21;border:1px solid var(--edge);border-radius:18px}#notice{margin-bottom:16px;color:#b3dfd4;overflow-wrap:anywhere;font-size:14px}.track{padding:14px 0;border-bottom:1px solid var(--edge);flex-wrap:nowrap}.track div{flex:1;min-width:0;overflow-wrap:anywhere}.track b{display:block}.tile{width:46px;height:46px;padding:0;background:linear-gradient(135deg,#884932,#483044);border-radius:50%;color:#ffe1c6}.track:nth-child(even) .tile{background:linear-gradient(135deg,#32695e,#28363c)}#search{width:230px}#libraryTop{margin:24px 0 6px}.grid,.pair{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}.pair{grid-template-columns:1fr 1fr}article{min-width:0}label input,select,textarea{display:block;width:100%;margin:5px 0 14px;background:#141518;color:#faf6ed}textarea{resize:vertical;min-height:300px;font:17px/1.75 system-ui;unicode-bidi:plaintext}#bridge{min-height:80px}footer{position:fixed;bottom:0;left:0;right:0;background:#1e1e21;border-top:1px solid #444347;z-index:5}footer>div{padding-block:15px}#now{flex:1;min-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}audio{width:min(55%,570px);height:43px}a{color:var(--gold)}summary{cursor:pointer;margin:14px 0}#progress{color:#e6be92}#folder{color:#9edac6}#studio p{font-size:14px}.pad{margin-top:20px}button:focus-visible,a:focus-visible{outline:3px solid #aaebd8}[hidden]{display:none!important}@media(max-width:740px){.grid{grid-template-columns:1fr}.hero svg{opacity:.15}.hero{padding:20px}h1{font-size:36px}audio{width:100%}header nav{order:3;width:100%}nav button{flex:1;padding-inline:6px}.track{gap:7px}.track .btn{padding:7px}.pair{gap:9px}}
+</style>
+<header><strong><em>♪</em> Wadan</strong><nav><button data-page=library class=active>Songs</button><button data-page=studio>Studio</button><button data-page=projects>Projects</button></nav><button id=connect>Connect folder</button></header>
+<main><div id=notice role=status>First visit? Connect your Desktop → wadan folder to keep songs and projects on disk.</div>
+<section id=library>
+<div class=hero><svg viewBox="0 0 440 260" aria-hidden=true id=art></svg><span class=eyebrow>WADAN &nbsp; / &nbsp; LOCAL LIBRARY</span><h1>Your music, on your PC.</h1><p id=folder>Play MP3 and WAV files here. No Colab session needed.</p>
+<div class=row><button class=primary id=import>＋ Import songs</button><button id=notebook>Import notebook</button><button id=refresh>Refresh</button></div></div>
+<div id=libraryTop class="row between"><h2>All songs <small id=count></small></h2><input id=search type=search placeholder="Search songs" aria-label="Search songs"></div>
+<div id=tracks></div>
+<details class="block pad"><summary>Bring your earlier Wadan recordings into this library</summary>
+<p>Import MP3 or WAV files directly, or download the <a target=_blank rel=noopener href="https://colab.research.google.com/drive/1krv86u8NjqHWoGCGsDPFAS1wB3hkkY_b#scrollTo=jYsvJUbiDhMd">original Colab notebook</a> using File → Download → Download .ipynb and choose Import notebook above. Only embedded audio is read. Notebook code is never executed.</p>
+<p>If your notebook has no embedded tracks, download the audio separately. Extract ZIPs before importing. Keep your originals until you verify playback.</p></details>
+<input id=audiofiles type=file hidden multiple accept=".wav,.mp3"><input id=book type=file hidden accept=".ipynb"></section>
+<section id=studio hidden><div class="row between"><h1>Song studio</h1><button id=reset>Restore Wadan baseline</button></div>
+<div class=grid><article>
+<label>Song title<input id=title maxlength=120></label>
+<div class="row between"><label for=lyrics>Lyrics</label><div><button id=verse>+ Verse</button> <button id=chorus>+ Chorus</button> <button id=clear>Clear</button></div></div>
+<textarea id=lyrics dir=auto placeholder="Write your lyrics here"></textarea>
+<div class=row><button id=prepare>Prepare lyrics</button><button id=undo disabled>Undo</button><small id=lines></small></div>
+<p id=guide>Local rules suggest sections, language, arrangement and length. Review before generating.</p>
+<div class=row><button class=primary id=save>Save project</button><button id=export>Export JSON</button></div></article>
+<article><div class=eyebrow>VOICE &nbsp; / &nbsp; WADAN</div><h2>Hindustani</h2><p>Seed 7427 · The voice may vary with new lyrics.</p>
+<label>Language<select id=lang><option value=hi>Hindi / Hindustani</option><option value=ur>Urdu / Roman Urdu</option><option value=pa>Punjabi</option><option value=ps>Pashto (experimental)</option><option value=en>English</option></select></label>
+<label>Arrangement<select id=style><option>Hindustani ghazal</option><option>Romantic Sufi pop</option><option>Acoustic romance</option><option>Sufi ballad</option><option>Cinematic pop</option><option>Pashto folk</option></select></label>
+<div class=pair><label>Tempo (BPM)<input id=bpm type=number min=40 max=200></label><label>Seconds<input id=seconds type=number min=25 max=180 step=5></label></div>
+<label>Performance notes<input id=notes placeholder="Soft opening, expressive chorus"></label>
+<details open><summary>Sing with Google Colab</summary><p>Copy the project. In Colab run setup 1 and 2, then the Wadan Studio form. Paste into the project box, load it and click Generate Song. Download the result and import it under Songs.</p>
+<div class=row><button class=primary id=copy>Copy project</button><a class=btn href="https://colab.research.google.com/drive/1krv86u8NjqHWoGCGsDPFAS1wB3hkkY_b#scrollTo=GhmwLTDI4WmP" target=_blank rel=noopener>Open Colab ↗</a></div><textarea id=bridge hidden readonly aria-label="Copy this project"></textarea></details>
+<details><summary>Generate with a local ACE-Step server</summary><p>Optional. Requires a separate ACE-Step 1.5 server on this PC at 127.0.0.1:8001 with browser access. A finished MP3 is saved to Songs.</p><button id=render>Generate locally</button><p id=progress role=status></p></details></article></div></section>
+<section id=projects hidden><div class="row between"><h1>Projects</h1><button id=load>Open JSON</button></div><p>Every save creates a separate version. Your original lyrics stay available.</p><input hidden id=projectfile type=file accept=".json"><div id=versions></div></section>
+</main>
+<footer><div><button id=prev aria-label="Previous song">◀</button><button id=next aria-label="Next song">▶</button><div id=now>Choose a song</div><audio id=player controls preload=metadata></audio></div></footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),baseline={"title": "Teri Roshni", "singer": "Wadan", "lang": "hi", "style": "Hindustani ghazal", "bpm": "74", "seconds": 30, "seed": 7427, "notes": "", "lyrics": "[Verse]\nखामोश राहों में तेरा निशान\nढूंढे तुझे मेरा दिल बेज़ुबान\n\n[Chorus]\nतेरी रोशनी में बिखर जाऊँ मैं\nतेरी बंदगी में संवर जाऊँ मैं", "prompt": "Hindi film song, soulful Indian male playback singer, native Hindi Urdu diction, clear lead vocals, gentle acoustic guitar and tabla, romantic ghazal, 74 bpm"}
+const ids=['title','lyrics','lang','style','bpm','seconds','notes'],sound=/\.(mp3|wav)$/i
+let root,songs=[],projects=[],current='',objectURL='',last,dirty=false
+function notify(x){$('notice').textContent=x}
+function run(fn){return async(...args)=>{try{await fn(...args)}catch(e){if(e.name!=='AbortError'){notify(e.message);$('guide').textContent=e.message;window.scrollTo(0,0)}}}}
+function click(id,fn){$(id).onclick=run(fn)}
+function go(section){for(let b of document.querySelectorAll('[data-page]')){b.classList.toggle('active',b.dataset.page===section);$(b.dataset.page).hidden=b.dataset.page!==section}window.scrollTo(0,0)}
+for(let b of document.querySelectorAll('[data-page]'))b.onclick=()=>go(b.dataset.page)
+for(let i=0;i<34;i++)$('art').innerHTML+='<path fill="none" stroke="#ffd39d" stroke-opacity=".48" stroke-width="1.2" d="M0 '+(100+i*2)+' C120 '+(260-i*6)+' 180 '+(-130+10*i)+' 260 '+(120+i*2)+' S390 '+(170-i*6)+' 455 115"/>'
+function clean(s){return s.replace(/[<>:"/\\|?*\x00-\x1f]/g,' ').trim().replace(/[ .]+$/,'').slice(0,90)||'Song'}
+async function directory(kind){if(!root)throw Error('Click Connect folder and choose Desktop → wadan first.');return root.getDirectoryHandle(kind,{create:true})}
+let remembered
+async function remember(folder){
+ if(!window.indexedDB)return
+ const db=await new Promise((ok,no)=>{let req=indexedDB.open('WadanLocalFolder',1);req.onupgradeneeded=()=>req.result.createObjectStore('handles');req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error)})
+ try{return await new Promise((ok,no)=>{let tx=db.transaction('handles',folder?'readwrite':'readonly'),store=tx.objectStore('handles'),req=folder?store.put(folder,'wadan'):store.get('wadan');tx.oncomplete=()=>ok(req.result);tx.onabort=()=>no(tx.error)})}finally{db.close()}
+}
+async function restore(){
+ let h=await remember();if(!h||root||h.name.toLowerCase()!=='wadan')return
+ if(await h.queryPermission({mode:'readwrite'})==='granted'&&!root){await attach(h);return}
+ remembered=h;$('connect').textContent='Reconnect wadan'
+}
+async function connect(){
+ if(remembered&&!root){let h=remembered;remembered=null
+ try{if(await h.requestPermission({mode:'readwrite'})==='granted')return await attach(h)}catch{}
+ $('connect').textContent='Connect folder';throw Error('Click Connect folder again to choose the wadan folder manually.')}
+
+ if(!window.showDirectoryPicker)throw Error('Use a current version of Chrome or Edge to connect a folder.')
+ let chosen=await window.showDirectoryPicker({id:'wadan',startIn:'desktop',mode:'readwrite'})
+ if(chosen.name.toLowerCase()!=='wadan')throw Error('Choose the folder named wadan, not the entire Desktop.')
+ await attach(chosen);remember(chosen).catch(()=>{})
+}
+async function attach(chosen){
+ root=chosen;$('connect').textContent='✓ '+root.name;$('folder').textContent='Connected to '+root.name+' / Songs · Local playback'
+ await refresh();notify('Folder connected. New imports and project versions will be saved here.')
+}
+async function scan(kind,pattern){let a=[];for await(let h of (await directory(kind)).values())if(h.kind==='file'&&pattern.test(h.name))a.push(h);return a.sort((a,b)=>a.name.localeCompare(b.name))}
+async function refresh(){songs=await scan('Songs',sound);projects=(await scan('Projects',/\.json$/i)).reverse();list()}
+function row(h,action,label){
+ let r=document.createElement('div'),txt=document.createElement('div'),b=document.createElement('b'),sub=document.createElement('small'),act=document.createElement('button'),get=document.createElement('button')
+ r.className='track';act.textContent=label;act.className='tile';act.setAttribute('aria-label',label+' '+h.name);act.onclick=run(action)
+ b.textContent=h.name.replace(/\.[^.]+$/,'');sub.textContent=h.name.split('.').pop().toUpperCase();txt.append(b,sub)
+ get.textContent='Download';get.onclick=run(async()=>download(await h.getFile(),h.name));r.append(act,txt,get);return r
+}
+function list(){
+ let q=$('search').value.toLowerCase(),a=songs.filter(h=>h.name.toLowerCase().includes(q));$('count').textContent=a.length
+ $('tracks').replaceChildren(...a.map(h=>row(h,()=>play(h),'▶')))
+ if(!a.length)$('tracks').textContent=q?'No matching songs.':root?'Import your first recording.':'Connect the wadan folder to show your saved music.'
+ $('versions').replaceChildren(...projects.map(h=>row(h,async()=>openProject(await h.getFile()),'Open')))
+ if(!projects.length)$('versions').textContent=root?'No projects yet. Save your first draft in Studio.':'Connect the wadan folder to browse saved projects.'
+}
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+async function play(h){
+ let file=await h.getFile();if(objectURL)URL.revokeObjectURL(objectURL)
+ objectURL=URL.createObjectURL(file);current=h.name;$('now').textContent=current;$('player').src=objectURL;await $('player').play()
+}
+function advance(step){if(!songs.length)return;let i=songs.findIndex(x=>x.name===current);return play(songs[i<0?0:(i+step+songs.length)%songs.length])}
+click('next',()=>advance(1));click('prev',()=>advance(-1));$('player').onended=run(()=>songs.length>1&&advance(1))
+click('connect',connect);click('refresh',refresh);$('search').oninput=list
+async function write(kind,stem,ext,blob){
+ const dir=await directory(kind);let used=new Set()
+ for await(let name of dir.keys())used.add(name.toLowerCase())
+ let name=clean(stem)+ext,i=2;while(used.has(name.toLowerCase()))name=clean(stem)+' ('+(i++)+')'+ext
+ let file=await dir.getFileHandle(name,{create:true}),writer=await file.createWritable()
+ try{await writer.write(blob);await writer.close()}catch(e){try{await writer.abort()}catch{}throw e}
+ return file
+}
+function embedded(nb){
+ let out=[],seen=new Set()
+ for(let c of nb.cells||[]){let heading=[c.source].flat().join('').split('\n')[0].replace(/^#@title\s*/,'').split('•')[0].trim()
+ let title='Notebook take'
+ if(heading&&heading.length<45&&!/[=()]/.test(heading))title=heading
+ for(let o of c.outputs||[]){
+ let text=[o.text||''].flat().join('')
+ if(/Starting 0[123] •/.test(text))title=text.split('Starting ').pop().split(' Hindi /')[0]
+ else if(text.includes('Reference •'))title='Teri Roshni - Baseline'
+ else if(text.includes('estimated isolated vocal'))title=text.trim().split('\n').pop()
+ else if(text.includes('0:00 Baseline'))title='Wadan - Quick listen'
+ let data=o.data||{},html=[data['text/html']||''].flat().join(''),all=[...html.matchAll(/data:audio\/[\w.+-]+;base64,([a-z0-9+/=\s]+)/gi)].map(m=>m[1])
+ for(let k of Object.keys(data))if(k.startsWith('audio/'))all.push([data[k]].flat().join(''))
+ for(let b of all){b=b.replace(/\s/g,'');if(!b||seen.has(b))continue;seen.add(b)
+ try{let raw=atob(b),ext=raw.startsWith('RIFF')&&raw.slice(8,12)==='WAVE'?'.wav':raw.startsWith('ID3')||(raw.charCodeAt(0)===255&&(raw.charCodeAt(1)&224)===224)?'.mp3':''
+ if(ext)out.push([title,ext,new Blob([Uint8Array.from(raw,ch=>ch.charCodeAt(0))],{type:ext==='.wav'?'audio/wav':'audio/mpeg'})])}catch{}
+ }
+ }}
+ return out
+}
+for(let [button,input] of [['import','audiofiles'],['notebook','book'],['load','projectfile']]){
+ click(button,()=>{if(!root&&input!=='projectfile')throw Error('Connect your wadan folder first.');$(input).click()})
+ $(input).onchange=run(async e=>{
+ let files=[...e.target.files];e.target.value='';if(!files.length)return
+ if(input==='projectfile')return openProject(files[0])
+ let items=input==='book'?embedded(JSON.parse(await files[0].text())):files.filter(f=>sound.test(f.name)).map(f=>[f.name.slice(0,-4),f.name.slice(-4).toLowerCase(),f])
+ if(!items.length)throw Error('No embedded MP3 or WAV found. Import downloaded audio files instead.')
+ if(input==='book'&&!confirm('Import '+items.length+' embedded audio files into Songs?'))return
+ let n=0;try{for(let item of items){notify('Importing '+(n+1)+' / '+items.length);await write('Songs',...item);n++}}finally{await refresh()}
+ notify(n+' tracks saved in wadan / Songs. Press ▶ to play.');go('library')
+ })
+}
+function prepareSong(d){
+ let raw=d.lyrics.trim(),plain=raw.split(/\n/).map(x=>x.trim()).filter(x=>x&&!/^\[.*\]$/.test(x))
+ if(!plain.length)throw Error('Add your lyrics first.')
+ let advice=[],song={...d},txt=plain.join(' ').toLowerCase()
+ if(!/^\s*\[.+\]/m.test(raw)){
+ let blocks=raw.split(/\n\s*\n/);if(blocks.length===1&&plain.length>=4)blocks=[plain.slice(0,-2).join('\n'),plain.slice(-2).join('\n')]
+ song.lyrics=blocks.map((x,i)=>(i===1?'[Chorus]':'[Verse]')+'\n'+x.trim()).join('\n\n')
+ advice.push('Added section labels. Check the chorus.')
+ }
+ if(/[\u0900-\u097f]/.test(txt))song.lang='hi'
+ else if(/[ټځڅډږښړڼۍې]/.test(txt))song.lang='ps'
+ else if(/[\u0600-\u06ff]/.test(txt)&&!['pa','ps'].includes(song.lang))song.lang='ur'
+ else if(/[a-z]/.test(txt)&&['hi','ur'].includes(song.lang))advice.push('For Hindustani vocals, check Roman spellings or use Devanagari.')
+ if(/khuda|maula|ibaadat|मौला|इबादत|خدا|مولا/.test(txt))song.style='Sufi ballad'
+ else if(/tanha|judai|तन्हा|जुदाई|جدائی|تنہا/.test(txt))song.style='Acoustic romance'
+ if(song.lang==='ps')song.style='Pashto folk'
+ let seconds=Math.ceil((plain.length*5+10)/5)*5
+ song.seconds=String(Math.min(180,seconds))
+ if(seconds>180)advice.push('Split this into shorter songs for the 180-second limit.')
+ if(plain.some(l=>l.split(/\s+/).length>11))advice.push('Consider splitting long lines for breathing room.')
+ return [song,[song.style+' · '+song.seconds+' s',...advice].join(' ')]
+}
+
+function snapshot(){return Object.fromEntries(ids.map(k=>[k,$(k).value]))}
+function update(){let n=$('lyrics').value.split('\n').filter(x=>x.trim()&&!x.trim().startsWith('[')).length;$('lines').textContent=n+' lines';$('bridge').hidden=true;return n}
+function apply(d){ids.forEach(k=>$(k).value=d[k]??baseline[k]);update()}
+function backup(){last=snapshot();$('undo').disabled=false}
+function project(){
+ let d=snapshot();if(!update()||!d.title.trim()||!d.bpm||!d.seconds||!$('seconds').reportValidity()||!$('bpm').reportValidity())throw Error('Check your title, lyrics, tempo and song length.')
+ let sounds=['gentle acoustic guitar and tabla','bansuri, guitar, tabla and strings','nylon guitar, soft piano and cello','harmonium, tabla and sarangi','piano, strings and live drums','rubab, tabla and flute']
+ d.prompt=(d.lang==='hi'&&$('style').selectedIndex===0?baseline.prompt.replace('74 bpm',d.bpm+' bpm'):'Warm deep male solo singing, clear '+$('lang').selectedOptions[0].textContent+' diction, expressive chorus, '+d.style+', '+sounds[$('style').selectedIndex]+', '+d.bpm+' bpm')+(d.notes?'. '+d.notes:'')
+ return {...d,singer:'Wadan',seed:7427,seconds:Number(d.seconds)}
+}
+function json(d){return new Blob([JSON.stringify(d,null,2)],{type:'application/json'})}
+async function openProject(file){
+ let d=JSON.parse(await file.text())
+ if(typeof d.lyrics!=='string'||typeof d.title!=='string'||!['lang','style'].every(k=>Array.from($(k).options).some(o=>o.value===d[k])))throw Error('Choose a valid Wadan project JSON.')
+ backup();apply(d);go('studio');$('guide').textContent='Loaded '+file.name
+}
+for(let k of ids)$(k).oninput=()=>{dirty=true;update()}
+for(let x of ['verse','chorus'])click(x,()=>{let e=$('lyrics');e.setRangeText('\n['+x[0].toUpperCase()+x.slice(1)+']\n',e.selectionStart,e.selectionEnd,'end');e.focus();dirty=true;update()})
+click('clear',()=>{backup();$('lyrics').value=$('title').value='';dirty=true;update()})
+click('undo',()=>{if(last){apply(last);last=null;$('undo').disabled=true;dirty=true;$('guide').textContent='Previous draft restored.'}})
+click('reset',()=>{backup();apply(baseline);dirty=true;$('guide').textContent='Hindustani settings restored.'})
+click('prepare',()=>{let [song,tip]=prepareSong(snapshot());backup();apply(song);dirty=true;$('guide').textContent=tip})
+click('save',async()=>{let d=project();let h=await write('Projects',new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+' '+d.title,'.json',json(d));dirty=false;await refresh();notify('Saved '+h.name);$('guide').textContent='Saved under Projects.'})
+click('export',()=>{let d=project();download(json(d),clean(d.title)+'.json')})
+click('copy',async()=>{let text=JSON.stringify(project());try{await navigator.clipboard.writeText(text);$('guide').textContent='Copied. Paste into the optional project box in Colab.'}catch{$('bridge').hidden=false;$('bridge').value=text;$('bridge').select();$('guide').textContent='Press Ctrl+C to copy.'}})
+const api='http://127.0.0.1:8001'
+async function post(path,data){
+ let r=await fetch(api+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',redirect:'error',signal:AbortSignal.timeout(30000)})
+ if(!r.ok)throw Error('Server returned '+r.status)
+ let j=await r.json();if(j.error)throw Error(String(j.error));return j.data??j
+}
+async function render(){
+ if(!root)throw Error('Connect your wadan folder first.')
+ let d=project();$('render').disabled=true;let status=$('progress')
+ try{
+ status.textContent='Contacting local ACE-Step…'
+ let task=await post('/release_task',{prompt:d.prompt,lyrics:d.lyrics,vocal_language:d.lang==='ps'?'unknown':d.lang,audio_duration:d.seconds,bpm:+d.bpm,seed:d.seed,use_random_seed:false,thinking:false,batch_size:1,inference_steps:8,audio_format:'mp3'})
+ if(!task.task_id)throw Error('No task identifier received.')
+ for(let i=0;i<600;i++){
+ status.textContent='Rendering locally · '+i*3+' seconds';await new Promise(r=>setTimeout(r,3000))
+ let data=await post('/query_result',{task_id_list:[task.task_id]}),item=data[0]
+ if(+item.status===2)throw Error('Render failed. Check the local model log.')
+ if(+item.status!==1)continue
+ let result=typeof item.result==='string'?JSON.parse(item.result):item.result
+ let url=new URL(result[0].file,api)
+ if(url.origin!==api||url.pathname!=='/v1/audio')throw Error('Unexpected audio URL.')
+ let res=await fetch(url,{redirect:'error',credentials:'omit'});if(!res.ok)throw Error('Audio download failed.')
+ let blob=await res.blob(),bytes=new Uint8Array(await blob.slice(0,12).arrayBuffer()),tag=String.fromCharCode(...bytes)
+ let ext=tag.startsWith('RIFF')&&tag.endsWith('WAVE')?'.wav':tag.startsWith('ID3')||(bytes[0]===255&&(bytes[1]&224)===224)?'.mp3':null
+ if(!ext)throw Error('Expected MP3 or WAV audio.')
+ let track=await write('Songs',d.title,ext,blob);await refresh();status.textContent='Saved '+track.name;go('library');notify('Ready to play · '+track.name);return
+ }
+ throw Error('Stopped waiting after 30 minutes. Check the server before retrying.')
+ }catch(e){status.textContent=e.message+' Check the local ACE-Step service, or use Colab.'}finally{$('render').disabled=false}
+}
+click('render',render)
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
+apply(baseline);list();restore().catch(()=>{remembered=null;notify("Select Connect folder to reopen your library.")})
+</script></html>

@@ -1,0 +1,5 @@
+# Your own songs and saved projects stay out of git (they are personal data and can be large).
+Songs/*
+!Songs/Teri Roshni - Instrumental.mp3
+Projects/*
+!Projects/Wadan-Hindustani.json
